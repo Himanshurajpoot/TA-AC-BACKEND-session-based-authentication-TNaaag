@@ -1,0 +1,15 @@
+<% if (errors && errors.length > 0) { %>
+  <div style="color: red;">
+    <% errors.forEach(error => { %>
+      <p><%= error %></p>
+    <% }) %>
+  </div>
+<% } %>
+
+<% if (success && success.length > 0) { %>
+  <div style="color: green;">
+    <% success.forEach(msg => { %>
+      <p><%= msg %></p>
+    <% }) %>
+  </div>
+<% } %>
