@@ -1,0 +1,21 @@
+<header class="site-header">
+  <div class="nav-container">
+    <a href="/api/home" class="logo">MyBlog</a>
+
+    <nav class="nav-links">
+     
+        <a href="/api/home">Home</a>
+        <a href="/api/articles">Articles</a>
+        <a href="/api/articles/new">Create</a>
+        <a href="/api/auth/dashboard">Dashboard</a>
+      <% if (!user) { %>
+    
+        <a href="/api/auth/login">Login</a>
+        <a href="/api/auth/register" class="btn-nav">Sign in</a>
+      <% } else { %>
+   
+        <a href="/api/auth/logout" class="btn-nav logout">Logout</a>
+      <% } %>
+    </nav>
+  </div>
+</header>

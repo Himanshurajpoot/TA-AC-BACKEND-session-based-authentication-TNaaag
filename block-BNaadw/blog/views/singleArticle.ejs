@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+     <title>Single Article</title>
+       <link rel="stylesheet" href="/stylesheets/style.css" />
+         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet"/>
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+
+  <body>
+    <%- include('partials/header') %>
+
+    <main class="article-container">
+      <div class="article-card">
+        <h1 class="article-title"><%= article.title %></h1>
+
+        <p class="article-description"><%= article.description %></p>
+
+        <div class="article-meta">
+          <span>✍ Author: <%= article.author %></span>
+          <span>🔗 Slug: <%= article.slug %></span>
+        </div>
+
+        <div class="article-actions">
+          <div class="like-section">
+            <a href="/api/articles/<%=article._id%>/like" title="Like"> 👍 </a>
+            <span><%= article.likes || 0 %></span>
+          </div>
+
+          <div class="dislike-section">
+            <a href="/api/articles/<%=article._id%>/dislike" title="Dislike">
+              👎
+            </a>
+            <span><%= article.dislikes || 0 %></span>
+          </div>
+        </div>
+
+        <div class="article-buttons">
+          <a href="/api/articles/<%=article._id%>/edit" class="edit-btn">
+            ✏️ Edit
+          </a>
+
+          <a href="/api/articles/<%=article._id%>/delete" class="delete-btn">
+            🗑 Delete
+          </a>
+        </div>
+      </div>
+
+
+      <div class="comment">
+        <form action="/api/articles/<%= article._id %>/comments" method="POST">
+          <textarea
+            name="text"
+            rows="2"
+            placeholder="Add Comments..."
+          ></textarea>
+          <input type="submit" value="Add Comments" />
+        </form>
+      </div>
+
+      <div class="comments-section">
+        <h2>🗨️ Comments</h2>
+
+        <% article.comments.forEach(comment => { %>
+        <div class="comment-card">
+          <p class="comment-text"><%= comment.text %></p>
+
+          <div class="comment-interaction">
+            <div class="votes-container">
+              <a href="/api/comments/<%=comment.id%>/like" title="Like">
+                <i class="fa-solid fa-thumbs-up"></i>
+              </a>
+              <span><%= comment.likes || 0 %></span>
+
+              <a href="/api/comments/<%=comment.id%>/dislike" title="Dislike">
+                <i class="fa-solid fa-thumbs-down"></i>
+              </a>
+              <span><%= comment.dislikes || 0 %></span>
+            </div>
+
+            <div class="actions">
+              <a href="/api/comments/<%= comment.id %>/edit">
+                <button class="edit-btn">✏️ Edit</button>
+              </a>
+              <a href="/api/comments/<%= comment.id %>/delete">
+                <button class="delete-btn">🗑️ Delete</button>
+              </a>
+            </div>
+          </div>
+        </div>
+        <% }) %>
+      </div>
+    </main>
+
+    <%- include('partials/footer') %>
+  </body>
+</html>

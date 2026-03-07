@@ -1,0 +1,435 @@
+/* =========================
+   GLOBAL RESET
+========================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+body{
+background:#f8fafc;
+color:#1e293b;
+min-height:100vh;
+display:flex;
+flex-direction:column;
+line-height:1.7;
+padding-top:80px;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.site-header{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:70px;
+display:flex;
+align-items:center;
+background:rgba(255,255,255,0.85);
+backdrop-filter:blur(12px);
+border-bottom:1px solid #e5e7eb;
+z-index:1000;
+}
+
+.nav-container{
+max-width:1100px;
+margin:auto;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 20px;
+}
+
+.logo{
+font-size:22px;
+font-weight:700;
+color:#4f46e5;
+}
+
+.nav-links a{
+margin-left:20px;
+font-weight:500;
+color:#475569;
+}
+
+.nav-links a:hover{
+color:#4f46e5;
+}
+
+.btn-nav{
+background:#4f46e5;
+color:white;
+padding:7px 14px;
+border-radius:6px;
+}
+
+.logout{
+background:#ef4444;
+color:white;
+padding:7px 14px;
+border-radius:6px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.site-footer{
+margin-top:auto;
+text-align:center;
+padding:20px;
+background:#0f172a;
+color:#cbd5f5;
+font-size:14px;
+}
+
+/* =========================
+   HOME
+========================= */
+
+.home-container{
+flex:1;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:40px;
+}
+
+.card{
+background:white;
+padding:50px;
+border-radius:18px;
+box-shadow:0 15px 40px rgba(0,0,0,0.08);
+text-align:center;
+max-width:450px;
+width:100%;
+}
+
+.card h1{
+font-size:30px;
+margin-bottom:12px;
+}
+
+.card p{
+color:#64748b;
+margin-bottom:25px;
+}
+
+.btn-group{
+display:flex;
+justify-content:center;
+gap:15px;
+}
+
+.btn{
+padding:12px 22px;
+border-radius:8px;
+font-weight:500;
+color:white;
+transition:.2s;
+}
+
+.register-btn{
+background:#4f46e5;
+}
+
+.login-btn{
+background:#10b981;
+}
+
+.btn:hover{
+transform:translateY(-2px);
+}
+
+/* =========================
+   ARTICLES LIST
+========================= */
+
+main{
+flex:1;
+padding:50px 20px;
+}
+
+section{
+max-width:900px;
+margin:auto;
+}
+
+.article{
+background:white;
+padding:30px;
+border-radius:16px;
+margin-bottom:25px;
+box-shadow:0 12px 35px rgba(0,0,0,0.07);
+transition:.3s;
+}
+
+.article:hover{
+transform:translateY(-6px);
+}
+
+.article h2{
+font-size:24px;
+margin-bottom:10px;
+}
+
+.article p{
+color:#475569;
+}
+
+/* META */
+
+.meta{
+margin-top:15px;
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+}
+
+.meta span{
+background:#eef2ff;
+padding:5px 10px;
+border-radius:6px;
+font-size:13px;
+}
+
+/* =========================
+   ARTICLE ACTIONS
+========================= */
+
+.article-actions{
+margin-top:15px;
+display:flex;
+gap:10px;
+}
+
+.edit-btn{
+background:#3b82f6;
+color:white;
+padding:7px 14px;
+border-radius:6px;
+font-size:13px;
+}
+
+.delete-btn{
+background:#ef4444;
+color:white;
+padding:7px 14px;
+border-radius:6px;
+font-size:13px;
+}
+
+/* =========================
+   SINGLE ARTICLE PAGE
+========================= */
+
+.article-container{
+max-width:850px;
+margin:auto;
+}
+
+.article-card{
+background:white;
+padding:50px;
+border-radius:18px;
+box-shadow:0 15px 45px rgba(0,0,0,0.08);
+margin-bottom:40px;
+}
+
+.article-title{
+font-size:38px;
+font-weight:700;
+margin-bottom:25px;
+line-height:1.3;
+}
+
+.article-description{
+font-size:18px;
+color:#475569;
+margin-bottom:30px;
+}
+
+/* META */
+
+.article-meta{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+margin-bottom:25px;
+}
+
+.article-meta span{
+background:#f1f5f9;
+padding:6px 12px;
+border-radius:6px;
+font-size:14px;
+}
+
+/* LIKE DISLIKE */
+
+.like-section,
+.dislike-section{
+display:flex;
+align-items:center;
+gap:8px;
+font-size:18px;
+}
+
+.like-section a,
+.dislike-section a{
+background:#f1f5f9;
+padding:7px 12px;
+border-radius:8px;
+}
+
+/* =========================
+   COMMENT FORM
+========================= */
+
+.comment{
+background:white;
+padding:25px;
+border-radius:14px;
+box-shadow:0 10px 30px rgba(0,0,0,0.06);
+margin-bottom:35px;
+}
+
+.comment textarea{
+width:100%;
+padding:14px;
+border-radius:8px;
+border:1px solid #e5e7eb;
+font-size:15px;
+margin-bottom:12px;
+resize:none;
+}
+
+.comment textarea:focus{
+outline:none;
+border-color:#4f46e5;
+box-shadow:0 0 0 3px rgba(79,70,229,0.1);
+}
+
+.comment input{
+background:#4f46e5;
+color:white;
+border:none;
+padding:10px 18px;
+border-radius:6px;
+cursor:pointer;
+}
+
+/* =========================
+   COMMENTS
+========================= */
+
+.comments-section{
+margin-top:20px;
+}
+
+.comment-card{
+background:white;
+padding:20px;
+border-radius:12px;
+margin-bottom:15px;
+box-shadow:0 8px 20px rgba(0,0,0,0.05);
+}
+
+.comment-text{
+margin-bottom:12px;
+color:#334155;
+}
+
+.comment-interaction{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.votes-container{
+display:flex;
+gap:10px;
+font-size:16px;
+}
+
+/* =========================
+   FORMS
+========================= */
+
+.form-container{
+flex:1;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:40px;
+}
+
+.article-form{
+background:white;
+padding:40px;
+border-radius:16px;
+max-width:450px;
+width:100%;
+box-shadow:0 15px 40px rgba(0,0,0,0.08);
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+.article-form input,
+.article-form textarea{
+padding:12px;
+border-radius:8px;
+border:1px solid #d1d5db;
+font-size:14px;
+}
+
+.article-form input:focus,
+.article-form textarea:focus{
+outline:none;
+border-color:#4f46e5;
+box-shadow:0 0 0 3px rgba(79,70,229,0.1);
+}
+
+.article-form button{
+background:#4f46e5;
+color:white;
+border:none;
+padding:12px;
+border-radius:8px;
+cursor:pointer;
+font-weight:500;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:768px){
+
+.article-title{
+font-size:28px;
+}
+
+.article-card{
+padding:30px;
+}
+
+.comment-interaction{
+flex-direction:column;
+align-items:flex-start;
+gap:10px;
+}
+
+.nav-links a{
+margin-left:10px;
+}
+
+}

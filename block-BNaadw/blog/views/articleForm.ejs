@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <link rel="stylesheet" href="/stylesheets/style.css" />
+</head>
+<body>
+      <%- include('partials/header') %>
+  <div class="form-container">
+    <form action="/api/articles" method="post" class="article-form">
+      <h2>Create New Article ✍️</h2>
+
+      <input type="text" name="title" placeholder="Article Title" required>
+      <textarea name="description" placeholder="Article Description" required></textarea>
+      <input type="text" name="author" placeholder="Author Name" required>
+     
+
+      <button type="submit">Publish Article</button>
+    </form>
+  </div>
+      <%- include('partials/footer') %>
+</body>
+
+</html>

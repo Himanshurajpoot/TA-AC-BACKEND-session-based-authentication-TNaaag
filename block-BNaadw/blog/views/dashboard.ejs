@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home</title>
+  <link rel="stylesheet" href="/stylesheets/style.css" />
+</head>
+<body>
+
+   <%- include('partials/header') %>
+
+    <main>
+      <section>
+        <% if (Array.isArray(articles) && articles.length) { %>
+          <% articles.forEach(function(article) { %>
+           <article class="article">
+           <h2><%= article.title %></h2>
+            <p><%= article.description %></p>
+
+               <p class="meta">
+                 <span>By <%= article.author %></span>
+                 <a href="/api/articles/<%= article.slug %>">Read More</a>
+               </p>
+
+                 
+            </article>
+                <% }) %>
+                <% } else { %>
+                 <p>No articles found.</p>
+         <% } %>
+      </section>
+    </main>
+
+    <%- include('partials/footer') %>
+</body>
+</html>
