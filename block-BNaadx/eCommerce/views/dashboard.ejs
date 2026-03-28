@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>eCommerce Dashboard</title>
+  <link rel="stylesheet" href="/stylesheets/style.css" />
+</head>
+ <body class="dashboard-page">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2>ShopAdmin</h2>
+    <ul>
+      <li><a href="/api/home">Home</a></li>
+      <li><a href="/api/dashboard">Dashboard</a></li>
+      <li><a href="/products">Products</a></li>
+      <li><a href="/orders">Orders</a></li>
+      <li><a href="/users">Users</a></li>
+      <li><a href="/api/auth/users/logout">Logout</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <h3>Dashboard</h3>
+      <div>
+        <% if(user){ %>
+          <span>👤 <%= user.name %></span>
+        <% } %>
+      </div>
+    </header>
+
+    <!-- Flash Messages -->
+    <%- include("flashMessagePartials/messages") %>
+
+    <!-- Stats Cards -->
+    <section class="cards">
+
+      <div class="card">
+        <h4>Total Products</h4>
+        <p>120</p>
+      </div>
+
+      <div class="card">
+        <h4>Total Orders</h4>
+        <p>75</p>
+      </div>
+
+      <div class="card">
+        <h4>Total Users</h4>
+        <p>50</p>
+      </div>
+
+      <div class="card">
+        <h4>Revenue</h4>
+        <p>₹1,20,000</p>
+      </div>
+
+    </section>
+
+    <!-- Recent Orders Table -->
+    <section class="table-section">
+      <h3>Recent Orders</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>User</th>
+            <th>Amount</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>#123</td>
+            <td>Himanshu</td>
+            <td>₹2000</td>
+            <td class="success">Delivered</td>
+          </tr>
+
+          <tr>
+            <td>#124</td>
+            <td>Aman</td>
+            <td>₹1500</td>
+            <td class="pending">Pending</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </div>
+
+</body>
+</html>

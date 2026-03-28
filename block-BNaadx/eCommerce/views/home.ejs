@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+</head>
+<body>
+
+    <%- include("partials/header") %>
+
+     <!-- Flash Messages -->
+     <%- include("flashMessagePartials/messages") %>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Welcome to MyShop 🛒</h1>
+            <p>Your one-stop destination for amazing products</p>
+
+            <% if(!user){ %>
+               <div class="hero-buttons">
+                    <a href="/api/auth/users/login" class="btn primary">Login</a>
+                    <a href="/api/auth/users/register" class="btn secondary">Sign up</a>
+                </div>
+            <% } else { %>
+                <a href="/api/products" class="btn primary">Explore Products</a>
+            <% } %>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="feature">
+            <h3>🚀 Fast Delivery</h3>
+            <p>Get your products delivered quickly</p>
+        </div>
+
+        <div class="feature">
+            <h3>💰 Best Prices</h3>
+            <p>Affordable and competitive pricing</p>
+        </div>
+
+        <div class="feature">
+            <h3>🔒 Secure Payment</h3>
+            <p>Safe and secure transactions</p>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <h2>Start Shopping Today!</h2>
+        <p>Join thousands of happy customers</p>
+
+        <% if(!user){ %>
+            <a href="/api/auth/users/register" class="btn primary">Get Started</a>
+        <% } %>
+    </section>
+
+    <%- include("partials/footer") %>
+
+</body>
+</html>

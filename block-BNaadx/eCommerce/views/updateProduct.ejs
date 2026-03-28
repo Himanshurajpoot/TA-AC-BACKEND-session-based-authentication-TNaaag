@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Product</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+
+  <%- include("partials/header") %>
+
+  <section class="auth-section">
+
+    <div class="auth-box">
+
+      <h2>Edit Product ✏️</h2>
+
+      <!-- Flash -->
+      <%- include("flashMessagePartials/messages") %>
+
+      <form action="/api/products/<%= product._id %>" method="POST">
+
+        <!-- Name -->
+        <input 
+          type="text" 
+          name="name" 
+          value="<%= product.name %>" 
+          required
+        >
+
+        <!-- Price -->
+        <input 
+          type="number" 
+          name="price" 
+          value="<%= product.price %>" 
+          required
+        >
+
+        <!-- Quantity -->
+        <input 
+          type="number" 
+          name="quantity" 
+          value="<%= product.quantity %>" 
+          required
+        >
+
+      
+
+        <!-- Buttons -->
+        <button class="btn primary full">Update Product</button>
+
+      </form>
+
+      <!-- Back -->
+      <a href="/api/products" class="btn secondary full">⬅ Back</a>
+
+    </div>
+
+  </section>
+
+  <%- include("partials/footer") %>
+
+</body>
+</html>

@@ -1,0 +1,29 @@
+<header>
+  <div class="nav-container">
+    <a href="/" class="logo">MyShop</a>
+
+    <nav class="nav-links">
+
+      <a href="/api/home">Home</a>
+      <a href="/api/products">Products</a>
+      <a href="/api/products/new">CreateProduct</a>
+      <a href="/api/dashboard">Dashboard</a>
+
+      <!-- 🛒 CART ICON -->
+      <a href="/api/carts" class="cart-icon">
+        🛒 
+        <% if(cartCount > 0){ %>
+          <span class="cart-count"><%= cartCount %></span>
+        <% } %>
+      </a>
+
+      <% if (!user) { %>
+        <a href="/api/auth/users/login">Login</a>
+        <a href="/api/auth/users/register" class="signup-btn">Sign up</a>
+      <% } else { %>
+        <a href="/api/auth/users/logout" class="logout-btn">Logout</a>
+      <% } %>
+
+    </nav>
+  </div>
+</header>

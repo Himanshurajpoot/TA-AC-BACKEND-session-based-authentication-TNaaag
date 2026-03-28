@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>
+        <%= product.name %>
+    </title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+
+<body>
+
+    <%- include("partials/header") %>
+
+        <section class="product-details">
+
+            <!-- Flash -->
+            <%- include("flashMessagePartials/messages") %>
+
+                <div class="product-box">
+
+                    <!-- LEFT SIDE -->
+                    <div class="product-info">
+
+                        <h1>
+                            <%= product.name %>
+                        </h1>
+
+                        <p class="price">₹<%= product.price %>
+                        </p>
+
+                        <p class="stock">Available: <%= product.quantity %>
+                        </p>
+
+                        <p class="likes">❤️ <%= product.likes %> Likes</p>
+
+                        <% if(user && user.role==="admin" ){ %>
+
+                            <div class="actions">
+
+                                <a href="/api/products/edit/<%= product._id %>" class="btn small">Edit</a>
+                                 <a href="/api/products/delete/<%= product._id %>" class="btn small danger">Delete</a>
+                              
+
+                            </div>
+                            <% } %>
+
+                                <!-- Add to Cart -->
+                                <a href="/api/carts/add/<%= product._id %>"><button class="btn primary">Add to Cart 🛒</button></a>
+                               
+
+                    </div>
+
+                </div>
+
+        </section>
+
+        <%- include("partials/footer") %>
+
+</body>
+
+</html>

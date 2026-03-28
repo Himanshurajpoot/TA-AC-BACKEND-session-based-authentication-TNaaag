@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Products</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+
+<body class="products-page">
+
+    <%- include("partials/header") %>
+
+        <section class="products-section">
+
+            <h2>All Products 🛒</h2>
+
+            <!-- Flash Messages -->
+            <%- include("flashMessagePartials/messages") %>
+
+                <div class="product-grid">
+
+                    <% if(products.length===0){ %>
+                        <p>No products available</p>
+                        <% } %>
+
+                            <% products.forEach(product=> { %>
+
+                                <a href="/api/products/<%= product._id %>" class="product-link">
+
+                                    <div class="product-card">
+
+                                        <div class="product-info">
+
+                                            <h3>
+                                                <%= product.name %>
+                                            </h3>
+
+                                            <p class="price">₹<%= product.price %>
+                                            </p>
+
+                                            <p class="qty">Stock: <%= product.quantity %>
+                                            </p>
+
+                                            <p class="likes">❤️ <%= product.likes %>
+                                            </p>
+
+                                        </div>
+
+                                    </div>
+
+                                </a>
+
+                                <% }) %>
+
+                </div>
+
+        </section>
+
+        <%- include("partials/footer") %>
+
+</body>
+
+</html>
