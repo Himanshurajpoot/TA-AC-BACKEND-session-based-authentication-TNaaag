@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+
+  <!-- Link external CSS -->
+  <!-- <link rel="stylesheet" href="/styles/dashboard.css"> -->
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <h2>My Dashboard</h2>
+
+    <form action="/api/auth/logout" method="GET">
+      <button class="logout-btn">Logout</button>
+    </form>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container">
+
+    <div class="card">
+      <p class="welcome">
+        Welcome, <strong><%= user?.email || "User" %></strong> 🎉
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Profile Info</h3>
+      <p><strong>Email:</strong> <%= user?.email %></p>
+      <p><strong>User ID:</strong> <%= user?._id %></p>
+    </div>
+
+    <div class="card">
+      <h3>Quick Actions</h3>
+      <ul>
+        <li>View Profile</li>
+        <li>Edit Details</li>
+        <li>Check Activity</li>
+      </ul>
+    </div>
+
+  </div>
+
+</body>
+</html>
